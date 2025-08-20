@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="cs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Město RPG — fixed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- UI -->
+<div id="ui" style="position:fixed;left:0;right:0;top:0;display:flex;gap:8px;padding:10px;background:rgba(0,0,0,0.4);z-index:40">
+  <div class="pill">Role:<select id="role"><option value="civil">Civil</option><option value="police">Policista</option><option value="medic">Záchranář</option></select></div>
+  <button id="respawn" class="pill">Respawn</button>
+  <div class="pill"><button id="actionBtn">Akce (Q)</button></div>
+</div>
+<div id="hud" style="position:fixed;left:10px;bottom:10px;z-index:40"><div class="pill">💰 <span id="money">0</span></div></div>
+<div id="toast" style="position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:#071018cc;color:#e9eef5;padding:8px 12px;border-radius:10px;opacity:0;transition:opacity .2s;z-index:60"></div>
+
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.159.0/build/three.module.js";
+import { OrbitControls } from "https://unpkg.com/three@0.159.0/examples/jsm/controls/OrbitControls.js";
+import { GLTFLoader } from "https://unpkg.com/three@0.159.0/examples/jsm/loaders/GLTFLoader.js";
+import { startGame } from "./script.module.js";
+startGame(THREE, OrbitControls, GLTFLoader);
+</script>
+</body></html>
