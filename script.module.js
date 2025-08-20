@@ -141,3 +141,7 @@ export async function startGame(lib){
 
   return Promise.resolve(true);
 }
+
+export function startGame(THREE, OrbitControls, GLTFLoader) {
+ 
+}
